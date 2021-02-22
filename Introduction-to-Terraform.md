@@ -1,30 +1,78 @@
-### Introduction to Terraform:
+# Introduction to Terraform:
 
-Step1: Download the ZIP file of Terraform
+**Step1:** Download the ZIP file of Terraform
 > Go to the below mentioed link to download terraform latest version:
-```bash
-https://www.terraform.io/downloads.html
-```
+* [For Latest Version](https://www.terraform.io/downloads.html)
+
 > As we need specific version of Terraform so we can find it from below link:
-```bash
-https://releases.hashicorp.com/terraform/
-```
-In above link we can see all the released versions of Terraform.
+* [For Specific Version](https://releases.hashicorp.com/terraform/)
 
-Now we can download 0.12 verison by clicking on the specific link.
+#### Note: From above link we can see all the released versions of Terraform.
 
-Step2: Unzip the downloaded file
+> Now we can download 0.12 verison by clicking on the specific link.
+
+**Step2:** Unzip the downloaded file
 ```bash
 unzip terraform_0.12.0_linux_amd64.zip
 ```
 
-Step3: Move the terraform binary to the correct path
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_2.png">
+
+**Step3:** Move the terraform binary to the correct path
 ```bash
 mv terraform /usr/local/bin/
 ```
 
-Step4: Check Terraform version by running below command:
+**Step4:** Check Terraform version by running below command:
 ```bash
 terraform --version
 ```
 >It should be `Terraform v0.12.0`.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_3.png">
+
+### As we are done with Terraform setup, Now we are good to move with next step:
+**Step5:** Fork the repository in your system and create 2 Jenkins pipeline for creation and deletion of a single VM.
+
+> We already have setup one repository for us where we can get the terraform code to setup VM.
+
+* [Repo Link](https://github.com/OT-TRAINING/TerraformGCP/tree/abhishek)
+
+> Now we need to create two jobs to create and delete the infrastructure using Jenkins.
+* [Jenkins Link](http://jenkins.mygurukulam.org:8080/job/Terraform-GCP/)
+
+> Now we need to create new pipeline jobs with the name of our teams and use the below code:
+```bash
+pipeline {
+    agent any
+
+    stages {
+        stage('GIT Checkout') {
+            steps {
+                checkout([$class: 'GitSCM', branches: [[name: '*/abhishek']], doGenerateSubmoduleConfigurations: false, extensions: [], submoduleCfg: [], userRemoteConfigs: [[url: 'https://github.com/OT-TRAINING/TerraformGCP']]])
+            }
+        }
+        stage('Initialize Terraform Code') {
+            steps {
+                sh 'terraform init'
+            }
+        }
+        stage('Validate Terraform Code') {
+            steps {
+                sh 'terraform validate'
+            }
+        }
+        stage('Plan Terraform Code') {
+            steps {
+                sh 'terraform plan -var="resource_name=${JOB_NAME}" -out myplan'
+            }
+        }
+        stage('Apply Terraform Code') {
+            steps {
+                sh 'terraform apply myplan -auto-approve'
+            }
+        }
+    }
+}
+```
+> Save the job now
