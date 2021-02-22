@@ -1,5 +1,21 @@
 # Introduction to Terraform:
 
+<p> In this lab we will be covering below points: </p>
+
+* Download and install terraform on your system, the version should be 0.12
+* Verify the version by terraform cli
+* Fork the repository in your system and create 2 Jenkins pipeline for creation and deletion of a single VM.
+
+### Preliminary
+
+* Please work in a group
+
+* We will let a fun service decide your Team Name: http://creativityforyou.com/combomaker.html
+
+* Provide name of your team to the instructor so that he can map members of the team to the team. 
+
+## Let's Begin Now
+
 **Step1:** Download the ZIP file of Terraform
 > Go to the below mentioed link to download terraform latest version:
 * [For Latest Version](https://www.terraform.io/downloads.html)
@@ -31,7 +47,7 @@ terraform --version
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_3.png">
 
-### As we are done with Terraform setup, Now we are good to move with next step:
+#### As we are done with Terraform setup, Now we are good to move with next step:
 **Step5:** Fork the repository in your system and create 2 Jenkins pipeline for creation and deletion of a single VM.
 
 > We already have setup one repository for us where we can get the terraform code to setup VM.
@@ -42,6 +58,7 @@ terraform --version
 * [Jenkins Link](http://jenkins.mygurukulam.org:8080/job/Terraform-GCP/)
 
 > Now we need to create new pipeline jobs with the name of our teams and use the below code:
+
 ```bash
 pipeline {
     agent any
@@ -75,4 +92,6 @@ pipeline {
     }
 }
 ```
-> Save the job now
+> Save the job now and this job should be able to create VM using terraform code.
+
+
