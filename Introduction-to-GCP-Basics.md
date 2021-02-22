@@ -54,7 +54,7 @@ Here we will be :
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/NAT_1.png">
 </p>
 
-**Step 5:** Create routing for private subnets to send traffic through nat gateway
+**Step 5:** Create routing for private subnets to send traffic through NAT Gateway
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/route.png">
 </p>
