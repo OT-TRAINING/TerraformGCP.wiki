@@ -14,7 +14,9 @@
 
 * Provide name of your team to the instructor so that he can map members of the team to the team. 
 
-## Let's Begin Now
+<p align="center">
+<img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
+</p>
 
 **Step1:** Download the ZIP file of Terraform
 > Go to the below mentioed link to download terraform latest version:
@@ -31,7 +33,6 @@
 ```bash
 unzip terraform_0.12.0_linux_amd64.zip
 ```
-
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_2.png">
 
 **Step3:** Move the terraform binary to the correct path
