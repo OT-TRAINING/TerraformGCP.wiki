@@ -63,11 +63,18 @@ terraform --version
 
 > Now we need to create new pipeline jobs with the name of our teams and use the below code:
 
-<p> To create job, click on New Item and select the pipeline job type and give the name of the job as per "YOUR_TEAM_NAME" </p>
+<p> To create job, We need to create multiple steps: 
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/Screenshot%20from%202021-02-23%2016-23-10.png">
+* First click on `"New Item"` from left side
 
-Enter the below code in the job pipeline script tab space and save and apply.
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_1.png">
+
+* Now mention the Job_Name what you want to give and choose the type as PIPELINE and click OK. (We suggest the job name as {YOURTEAMNAME}-buildInfra)
+<p> It will take you to the job configuration area. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_2.png">
+
+* Now go to the bottom, And enter the below mentioned code in PIPELINE section.
 
 ```bash
 pipeline {
@@ -104,9 +111,39 @@ pipeline {
     }
 }
 ```
-> Save the job now and build the job using **Build with parameters** giving your_team_name for the infrastructure you creating. This job should be able to create VM using terraform code.
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_3.png">
 
-> Now similary, create another pipeline job to destroy the created infrastructure using below code
+* Now Click on Apply and Save buttons.
+
+<p> As of now we have created the job </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_4.png">
+
+* Now click on "Build" button to build the job.
+<p> It is ok if job fails as this is expected. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_5.png">
+
+* Now refresh the page and you will see that "Build With Parameters" button instead of "Build". Click on that.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_5.png">
+
+* Enter the value of parameter. (We suggest you to enter {YOUR_TEAM_NAME} here.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_6.png">
+
+* Click on Build and Job should end fine this time.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_7.png">
+
+* Now Check on GCP portal and one VM should get created with the name of {YOUR_TEAM_NAME}-instance.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_8.png">
+
+
+**As our infra is created successfully, Now it is time to remove it properly.**
+
+<p> Now similarly, create another pipeline job to destroy the created infrastructure using below code </p>
 
 ```bash
 pipeline {
@@ -134,6 +171,18 @@ pipeline {
 }
 ```
 
-> After running this job you would be able to see the VM previously created will get destroyed.
+**Follow all the above steps to create this job.**
 
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_9.png">
 
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_10.png">
+
+* Run the job by clicking on "Build with Parameter" and make sure to give the exact value that you provided for last job i.e. YOUR_TEAM_NAME. 
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_11.png">
+
+* After running this job you would be able to see the VM previously created will get destroyed.
+
+<p> You can confirm this after visiting GCP portal.
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_12.png>
