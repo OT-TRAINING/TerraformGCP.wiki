@@ -53,11 +53,13 @@ terraform --version
 
 > We already have setup one repository for us where we can get the terraform code to setup VM.
 
+
 * [Repo Link](https://github.com/OT-TRAINING/TerraformGCP/tree/abhishek)
 
 > Now we need to create two jobs to create and delete the infrastructure using Jenkins.
 
 <p> First go to the below URL to open the Jenkins </p>
+
 
 * [Jenkins Link](http://jenkins.mygurukulam.org:8080/job/terraform/)
 
@@ -65,14 +67,17 @@ terraform --version
 
 <p> To create job, We need to create multiple steps: 
 
+
 * First click on `"New Item"` from left side
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_1.png">
+
 
 * Now mention the Job_Name what you want to give and choose the type as PIPELINE and click OK. (We suggest the job name as {YOURTEAMNAME}-buildInfra)
 <p> It will take you to the job configuration area. </p>
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_2.png">
+
 
 * Now go to the bottom, And enter the below mentioned code in PIPELINE section.
 
@@ -113,28 +118,34 @@ pipeline {
 ```
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_3.png">
 
+
 * Now Click on Apply and Save buttons.
 
 <p> As of now we have created the job </p>
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_4.png">
 
+
 * Now click on "Build" button to build the job.
 <p> It is ok if job fails as this is expected. </p>
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_5.png">
 
+
 * Now refresh the page and you will see that "Build With Parameters" button instead of "Build". Click on that.
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_5.png">
+
 
 * Enter the value of parameter. (We suggest you to enter {YOUR_TEAM_NAME} here.
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_6.png">
 
+
 * Click on Build and Job should end fine this time.
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_7.png">
+
 
 * Now Check on GCP portal and one VM should get created with the name of {YOUR_TEAM_NAME}-instance.
 
@@ -177,12 +188,14 @@ pipeline {
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_10.png">
 
+
 * Run the job by clicking on "Build with Parameter" and make sure to give the exact value that you provided for last job i.e. YOUR_TEAM_NAME. 
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_11.png">
+
 
 * After running this job you would be able to see the VM previously created will get destroyed.
 
 <p> You can confirm this after visiting GCP portal.
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_12.png>
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab2_4_12.png">
