@@ -34,7 +34,7 @@ terraform {
 
 #VPC creation
 resource "google_compute_network" "vpc_network" {
-  name = "{YOUR_TEAM_NAME}-vpc"
+  nam = "{YOUR_TEAM_NAME}-vpc"
 }
 
 #Subnetwork creation
@@ -83,7 +83,7 @@ provider "google" {
 ### Resource Creation
 <p> By using below code we will be creating VPC, Subnet and VM </p>
 
-** Note: Please make sure to replace {YOUR_TEAM_NAME} with your correct team name to all 3 places. **
+**Note: Please make sure to replace {YOUR_TEAM_NAME} with your correct team name to all 3 places.**
 
 ```bash
 #VPC creation
@@ -127,7 +127,7 @@ resource "google_compute_instance" "vm_instance" {
 </p>
 
 #### Configure GCP as a provider and download the Terraform plugin for GCP. 
-<p> To acheive this step we need to run INIT command of terraform. </p>
+<p> To achieve this step we need to run INIT command of terraform. </p>
 
 ```bash
 terraform init
@@ -140,27 +140,138 @@ terraform init
 
 
 #### Validate the resource section for VM creation.
-<p> To acheive this step we need to run VALIDATE command of terraform. </p>
+<p> To achieve this step we need to run VALIDATE command of terraform. </p>
 
 ```bash
 terraform validate
 ```
 <p> By running above command we can make sure that our tertaform code in not having any compilation error. </p> 
 
-
+<p> As in VPC section, there was one error where we mentioned "nam" instead of "name", So it gave us very detailed error. </p>
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_3.png">
 
-
-#### Make sure the indentation of hcl language is fine.
-<p> To acheive this step we need to run FMT command of terraform. </p>
+<p> We can now replace the vpc code with below code. </p>
 
 ```bash
-terraform fmt
+#VPC creation
+resource "google_compute_network" "vpc_network" {
+  name = "${var.resource_name}-vpc"
+}
+```
+
+<p> Now we can run validate command again to see if code is fixed. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_3.png">
+
+**Yes, It is fix now.**
+
+#### Make sure the indentation of hcl language is fine.
+<p> To achieve this step we need to run FMT command of terraform. </p>
+
+```bash
+terraform fmt --diff
 ```
 <p> By running fmt command we can make sure that format and indentation of our code is fine as It makes it easier to read. </p>
 
 **Note: This command is not required if you do not care about indentation.**  
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_4.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_5.png">
+
+#### Plan the infrastructure by using terraform.
+<p> To achieve this step we need to run PLAN command of terraform. </p>
+
+<p> By running this command we can create execution plan and we can also save this in a file using -out flag </p>
+
+```bash
+terraform plan -out myplan
+```
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_6.png">
+
+<p> Now our plan has stored in "myplan" file and now we can simply use this file to apply the terraform code </p>
+
+#### Create the Infrastructure using Terraform.
+<p> To achieve this step we need to run APPLY command of terraform. </p>
+
+```bash
+terraform apply myplan
+```
+
+<p> After success of this command, VPC, Subnetwork and VM should get created on GCP. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_7.png">
+
+#### Add another resource section for Firewall creation in GCP.
+<p> Now we can add below terraform code of "Firewall" creation with our existing code. </p>
+
+```bash
+#Firewall Creation
+resource "google_compute_firewall" "default_firewall" {
+  name    = "{YOUR_TEAM_NAME}-firewall"
+  network = google_compute_network.vpc_network.name
+  allow {
+    protocol = "icmp"
+  }
+  allow {
+    protocol = "tcp"
+    ports    = ["80", "8080", "1000-2000"]
+  }
+  source_tags = ["web"]
+}
+```
+**Note: Please make sure to replace {YOUR_TEAM_NAME} with your correct team name.**
+
+<p> We can again run the VALIDATE command to make sure that we are not having any compile error in our code. </p>
+
+```bash
+terraform validate
+```
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_8.png">
+
+<p> If everything looks good then we are good to move with next step. </p>
+
+#### Plan the new changes and observe what exactly is getting changed.
+<p> Now we can run PLAN command again to see what is getting changed. </p>
+
+```bash
+terraform plan -out myplan
+```
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_9.png">
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_10.png">
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_11.png">
+
+<p> By looking to the above images we can see that one resource is getting added this time and i.e. Firewall. </p>
+
+#### Update the new changes by using Terraform.
+<p> Now we can update the changes by running APPLY command </p>
+
+```bash
+terraform apply myplan
+```
+<p> It should simply add the firewall. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_12.png">
+
+#### Destroy the complete Infrastructure.
+<p> As we have tested everything so it's time to destroy our infrastructure using DESTROY command of terraform. </p>
+
+```bash
+terraform destroy
+```
+
+<p> After running this command terraform will ask for your approval and you can give it by entering yes </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_13.png">
+
+<p> Or we can use "--auto-approve" flag to avoid this approval. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_14.png">
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_15.png">
+
+
 
