@@ -201,9 +201,9 @@ terraform apply --auto-approve myplan
 ```bash
 terraform output
 ```
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_6.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_7.png">
 
 <p> You can also see the same on stdout after running "terraform apply" command as well. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_7.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_6.png">
 
