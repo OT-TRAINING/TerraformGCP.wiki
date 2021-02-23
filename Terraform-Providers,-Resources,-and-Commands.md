@@ -17,6 +17,8 @@
 
 <p> For the start we must have terraform code written in HCL Language to create basic infrastructure like VPC, Subnet and VM. </p>
 
+<p> First Let's create one file with name "main.tf" and enter the below code in the file </p>
+
 ```bash
 # Provider
 provider "google" {
@@ -162,7 +164,7 @@ resource "google_compute_network" "vpc_network" {
 
 <p> Now we can run validate command again to see if code is fixed. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_3.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_4.png">
 
 **Yes, It is fix now.**
 
