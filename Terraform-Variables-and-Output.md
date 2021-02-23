@@ -159,6 +159,51 @@ terraform apply --auto-approve myplan
 **In output.tf**
 
 ```bash
+output "id" {
+  value = google_compute_instance.vm_instance.id
+}
 
+output "instance_id" {
+  value = google_compute_instance.vm_instance.instance_id
+}
+
+output "networkID" {
+  value = google_compute_instance.vm_instance.network_interface.0.network_ip
+}
 ```
+
+<p> Now we are good to apply the changes again </p>
+
+<p> It means that we again need to run the below commands </p>
+
+```bash
+terraform init
+```
+
+```bash
+terraform validate
+```
+
+```bash
+terraform fmt
+```
+
+```bash
+terraform plan -out myplan
+```
+
+```bash
+terraform apply --auto-approve myplan
+``` 
+
+<p> As everything got created successfully now we can use OUTPUT command of terraform to see the output values. </p>
+
+```bash
+terraform output
+```
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_6.png">
+
+<p> You can also see the same on stdout after running "terraform apply" command as well. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_7.png">
 
