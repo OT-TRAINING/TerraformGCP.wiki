@@ -39,10 +39,10 @@ resource "google_compute_network" "vpc_network" {
 
 #Subnetwork creation
 resource "google_compute_subnetwork" "subnet-1" {
-  name          = "{YOUR_TEAM_NAME}-subnetwork"
+  name        = "{YOUR_TEAM_NAME}-subnetwork"
   ip_cidr_range = "10.2.0.0/16"
   region        = "us-central1"
-  network       = google_compute_network.vpc_network.id
+  network    = google_compute_network.vpc_network.id
   secondary_ip_range {
     range_name    = "tf-test-secondary-range-update1"
     ip_cidr_range = "192.168.10.0/24"
@@ -119,7 +119,48 @@ resource "google_compute_instance" "vm_instance" {
   }
 }
 ```
-** As now we have understood the code now we can start digging into the commands of Terraform. **
+
+**As now we have understood the code now we can start digging into the commands of Terraform.**
+
+<p align="center">
+<img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
+</p>
+
+#### Configure GCP as a provider and download the Terraform plugin for GCP. 
+<p> To acheive this step we need to run INIT command of terraform. </p>
+
+```bash
+terraform init
+```
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_1.png">
+
+<p> After running above command we can see the hidden ".terraform/" directory generated and that is having information about provider and required plugins </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_2.png">
 
 
+#### Validate the resource section for VM creation.
+<p> To acheive this step we need to run VALIDATE command of terraform. </p>
+
+```bash
+terraform validate
+```
+<p> By running above command we can make sure that our tertaform code in not having any compilation error. </p> 
+
+
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_3.png">
+
+
+#### Make sure the indentation of hcl language is fine.
+<p> To acheive this step we need to run FMT command of terraform. </p>
+
+```bash
+terraform fmt
+```
+<p> By running fmt command we can make sure that format and indentation of our code is fine as It makes it easier to read. </p>
+
+**Note: This command is not required if you do not care about indentation.**  
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab3_4.png">
 
