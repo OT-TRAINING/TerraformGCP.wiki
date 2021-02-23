@@ -19,19 +19,18 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 ### Prerequisites 
 
 * GCP Account
-
-<p align="center">
-<img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
-</p>
+* Ask your instructor to create a GCP account for your team leader
 
 ## Login into your GCP Account and start with following Stages : 
 
-**Step 1:** Create a VPC network with "your-team_name-vpc" 
+**Step 1:-** Create a VPC network with "your-team_name-vpc" 
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_1.png">
 </p>
 
 **Step 2:** Create two public subnetworks in VPC, with range
+
     - 10.0.0.0/9
     - 10.128.0.0/10
 
@@ -40,21 +39,24 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 </p>
 
 **Step 3:** Create two private subnetworks
+
     - 10.192.0.0/11
     - 10.224.0.0/12
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_3.png">
 </p>
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_4.png">
 </p>
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/firewall.png">
 </p>
 
-
-
 **Step 4:** Create a Nat Gateway in your newly created VPC
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/NAT.png">
 </p>
@@ -63,6 +65,7 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 </p>
 
 **Step 5:** Create routing for private subnets to send traffic through NAT Gateway
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/route.png">
 </p>
@@ -71,6 +74,7 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 </p>
 
 **Step 6:** Create a VM inside your private subnet and install Nginx on it
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/private_instance.png">
 </p>
@@ -82,6 +86,7 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 </p>
 
 **Step 7:** Create a LoadBalancer on top of it to access the Nginx page
+
 <p align="center">
 <img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/external_ip.png">
 </p>
