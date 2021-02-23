@@ -2,7 +2,7 @@
 
 In this lab, we will try to create the complete infrastructure manually in GCP to see the problems in manual infrastructure creation.
 
-  - Create a VPC network with the name team_name-vpc and CIDR should be 10.0.0.0/8
+  - Create a VPC network with the name team_name-vpc
   - Create two public subnetworks in VPC, with a range
     - 10.0.0.0/9
     - 10.128.0.0/10
