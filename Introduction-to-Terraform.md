@@ -59,12 +59,11 @@ terraform --version
 
 <p> First go to the below URL to open the Jenkins </p>
 
-* [Jenkins Link](http://jenkins.mygurukulam.org:8080/job/Terraform-GCP/)
+* [Jenkins Link](http://jenkins.mygurukulam.org:8080/job/terraform/)
 
 > Now we need to create new pipeline jobs with the name of our teams and use the below code:
 
 <p> To create job, click on New Item and select the pipeline job type and give the name of the job as per "YOUR_TEAM_NAME" </p>
-
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/Screenshot%20from%202021-02-23%2016-23-10.png">
 
