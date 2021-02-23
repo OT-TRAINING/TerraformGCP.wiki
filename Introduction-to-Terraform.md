@@ -60,10 +60,18 @@ terraform --version
 
 > Now we need to create new pipeline jobs with the name of our teams and use the below code:
 
+To create job, click on New Item and select the pipeline job type and give the name of the job as per "your_team_name" as shown below :
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/Screenshot%20from%202021-02-23%2016-23-10.png">
+
+Enter the below code in the job pipeline script tab space and save and apply.
+
 ```bash
 pipeline {
     agent any
-
+    parameters {
+        string(name: 'resource', defaultValue: '', description: 'For resource name')
+    }
     stages {
         stage('GIT Checkout') {
             steps {
@@ -82,17 +90,47 @@ pipeline {
         }
         stage('Plan Terraform Code') {
             steps {
-                sh 'terraform plan -var="resource_name=${JOB_NAME}" -out myplan'
+                sh "terraform plan -var='resource_name=${params.resource}' -out myplan"
             }
         }
         stage('Apply Terraform Code') {
             steps {
-                sh 'terraform apply myplan -auto-approve'
+                sh 'terraform apply --auto-approve myplan'
             }
         }
     }
 }
 ```
-> Save the job now and this job should be able to create VM using terraform code.
+> Save the job now and build the job using **Build with parameters** giving your_team_name for the infrastructure you creating. This job should be able to create VM using terraform code.
+
+> Now similary, create another pipeline job to destroy the created infrastructure using below code
+
+```bash
+pipeline {
+    agent any
+    parameters {
+        string(name: 'resource', defaultValue: '', description: 'For resource name')
+    }
+    stages {
+        stage('GIT Checkout') {
+            steps {
+                checkout([$class: 'GitSCM', branches: [[name: '*/abhishek']], doGenerateSubmoduleConfigurations: false, extensions: [], submoduleCfg: [], userRemoteConfigs: [[url: 'https://github.com/OT-TRAINING/TerraformGCP']]])
+            }
+        }
+        stage('Initialize Terraform Code') {
+            steps {
+                sh 'terraform init'
+            }
+        }
+        stage('Destroy Terraform Code') {
+            steps {
+                sh "terraform destroy -var='resource_name=${params.resource}' --auto-approve"
+            }
+        }
+    }
+}
+```
+
+> After running this job you would be able to see the VM previously created will get destroyed.
 
 
