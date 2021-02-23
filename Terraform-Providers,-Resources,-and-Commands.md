@@ -28,12 +28,6 @@ provider "google" {
   zone        = "us-central1-c"
 }
 
-terraform {
-  backend "local" {
-    path = "/tmp/terraform.tfstate"
-  }
-}
-
 #VPC creation
 resource "google_compute_network" "vpc_network" {
   nam = "{YOUR_TEAM_NAME}-vpc"
