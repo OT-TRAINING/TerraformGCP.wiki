@@ -21,105 +21,48 @@ In this lab, we will try to create the complete infrastructure manually in GCP t
 * GCP Account
 * Ask your instructor to create a GCP account for your team leader
 
-## Login into your GCP Account and start with following Stages : 
+#### Login into your GCP account using the credentials provided by the instructor and make sure you select GCP-Basic as a project.
 
-**Step 1:-** Create a VPC network with "your-team_name-vpc" 
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-project.png)
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_1.png">
-</p>
+#### Create a VPC with team_name-vpc and create subnets with these range respectively
 
-**Step 2:** Create two public subnetworks in VPC, with range
+- 10.0.0.0/9 - team_name-public-subnet-1
+- 10.128.0.0/10 - team_name-public-subnet-2
+- 10.192.0.0/11 - team_name-private-subnet-1
+- 10.224.0.0/12 - team_name-private-subnet-2
 
-    - 10.0.0.0/9
-    - 10.128.0.0/10
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-subnet.png)
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_2.png">
-</p>
+Don't change anything else and make sure to click on "Done" after adding subnet
 
-**Step 3:** Create two private subnetworks
+#### Create a Nat Gateway in GCP account with the name team_name-ngw and make sure you create router as well with the name team_name-router
 
-    - 10.192.0.0/11
-    - 10.224.0.0/12
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-ngw.png)
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_3.png">
-</p>
+#### After Nat Gateway creation, we have to create an instance template with name team_name-instance. Don't Create right now
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/vpc_4.png">
-</p>
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-instance-tempate-1.png)
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/firewall.png">
-</p>
+#### Make this changes in instance network section
 
-**Step 4:** Create a Nat Gateway in your newly created VPC
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/tony-stark-instance-template-2.png)
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/NAT.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/NAT_1.png">
-</p>
+#### Also, add these lines of script in startup section of instance
 
-**Step 5:** Create routing for private subnets to send traffic through NAT Gateway
+```shell
+sudo apt-get update -y
+sudo apt-get install nginx -y
+```
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/route.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/route_1.png">
-</p>
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-instance-template-3.png)
 
-**Step 6:** Create a VM inside your private subnet and install Nginx on it
+#### Once the instance is created, we have to create an instance group with name team_name-instance-group. Let's create it. Make sure you select "New unmanaged instance group"
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/private_instance.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/private_instance_1.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/private_instance_3.png">
-</p>
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-instance-group-1.png)
 
-**Step 7:** Create a LoadBalancer on top of it to access the Nginx page
+#### In last, we can create the load balancer now to access the application. Select HTTP(S) Load Balancing. Name your load balancer team_name-lb.
 
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/external_ip.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/reserved_ip.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/template_1.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/template_2.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/template_3.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/instance_group1.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/instance_group_2.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lb_1.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lb_2.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lb_3.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lb_4.png">
-</p>
-<p align="center">
-<img height="500" img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/Screenshot%20from%202021-02-22%2023-49-37.png">
-</p>
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-lb-1.png)
+
+![](https://github.com/OT-TRAINING/TerraformGCP/blob/main/images/gcp-lb-2.png)
