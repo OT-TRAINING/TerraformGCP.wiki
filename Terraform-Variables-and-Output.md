@@ -1,6 +1,6 @@
 # Terraform Variables and Output:
 
-<p> In this lab, we will try to make our code more generic to enhance reusability. </p>
+<p> In this lab, we will try to make our code more generic to enhance re-usability. </p>
 
   - Variablize the resource block for VM creation and make variable these attributes
     - name
@@ -27,7 +27,7 @@
 variable "resource_name" {
   type        = string
   description = "We can mention the resource name here"
-  default     = "testnew"
+  default     = "{YOUR_TEAM_NAME}"
 }
 
 variable "zone_name" {
@@ -84,18 +84,6 @@ resource "google_compute_instance" "vm_instance" {
   }
   metadata = {
        env = "dev"
-  }
-}
-
-#Subnetwork creation
-resource "google_compute_subnetwork" "subnet-1" {
-  name          = "${var.resource_name}-subnetwork"
-  ip_cidr_range = "10.2.0.0/16"
-  region        = "us-central1"
-  network       = google_compute_network.vpc_network.id
-  secondary_ip_range {
-    range_name    = "tf-test-secondary-range-update1"
-    ip_cidr_range = "192.168.10.0/24"
   }
 }
 ```
@@ -194,3 +182,36 @@ terraform output
 
 <img src="https://github.com/OT-TRAINING/TerraformGCP/blob/abhishek/images/lab4_6.png">
 
+<p> So this is how easily we can generate the outputs in terraform. We will discuss about more use cases on output in future labs. </p>
+
+## Create a resource for network and pass the network id as reference to subnetwork resource.
+
+<p> This task we have performed multiple times but this is time when we should understand this as well from code. </p>
+
+#### Let's say we need to add block for subnetwork creation as well.
+
+<p> Now for subnetetwork, we will be needing the ID of VPC network as subnetwork always has to be under any VPC. </p>
+
+<p> So now terraform referencing comes into the picture. </p>
+
+<p> Please add below code in main.tf and add the value at the place of NETWORK where as of now {FILL_HERE} is mentioned </p>
+
+```bash
+#Subnetwork creation
+resource "google_compute_subnetwork" "subnet-1" {
+  name          = "${var.resource_name}-subnetwork"
+  ip_cidr_range = "10.2.0.0/16"
+  region        = "us-central1"
+  network       = {FILL_HERE}  // We need to call the ID of VPC here
+  secondary_ip_range {
+    range_name    = "tf-test-secondary-range-update1"
+    ip_cidr_range = "192.168.10.0/24"
+  }
+}
+```
+
+<p> Now you see!! This is how much easy it is to use terraform reference as well. </p>
+
+<p> Now again we can test our code again by running all the terraform commands till apply and make sure we are not hitting any error </p>
+
+**This is the end of this lab. Please do not forget to run DESTROY command in the end.**
