@@ -8,12 +8,14 @@
     - zone
     - metadata
   - After updating the code of terraform, apply the changes.
+  - Create a tfvars file and use it as variable file argument with terraform.
   - Once the changes have been applied, create output for these attributes
     - id
     - instance_id
     - network_interface.0.network_ip
   - Apply the output changes
   - Verify the changes by terraform output command
+  - Create a resource for network and pass the network id as reference to subnetwork resource
 
 ## Let's Begin Now
 
@@ -28,24 +30,13 @@ variable "resource_name" {
   default     = "testnew"
 }
 
-variable "machine_name" {
-  type        = string
-  description = "Which machine we want to use for out VM"
-  default     = "f1-micro"
-}
 variable "zone_name" {
   type        = string
   description = "Enter the zone name where you want your resources"
 }
-
-variable "metadata_value" {
-  type        = map(string)
-  description = "Mention the metadata that we want to store"
-  default = {
-    foo : "bar"
-  }
-}
 ```
+**Please create the other 2 variables (machine_name and metadata) with reference of above examples.**
+
 <p> In above code if you notice that we have provided "default" value section for all variables except "zone_name" as this we want to keep as secret and do not want to keep it in variable.tf file. </p>
 
 <p> If we do not mention value in variables then it looks for the value in "terraform.tfvars" file before asking us to enter the value while running code on console. </p>
@@ -79,7 +70,7 @@ resource "google_compute_network" "vpc_network" {
 #VM creation 
 resource "google_compute_instance" "vm_instance" {
   name         = "${var.resource_name}-instance"
-  machine_type = var.machine_name
+  machine_type = "f1-micro"
   zone         = var.zone_name
   boot_disk {
     initialize_params {
@@ -91,7 +82,9 @@ resource "google_compute_instance" "vm_instance" {
     access_config {
     }
   }
-  metadata = var.metadata_value
+  metadata = {
+       env = "dev"
+  }
 }
 
 #Subnetwork creation
@@ -106,6 +99,7 @@ resource "google_compute_subnetwork" "subnet-1" {
   }
 }
 ```
+**Please make the required updates on main.tf file as well.**
 
 #### After updating the code of terraform, apply the changes.
 
@@ -162,15 +156,8 @@ terraform apply --auto-approve myplan
 output "id" {
   value = google_compute_instance.vm_instance.id
 }
-
-output "instance_id" {
-  value = google_compute_instance.vm_instance.instance_id
-}
-
-output "networkID" {
-  value = google_compute_instance.vm_instance.network_interface.0.network_ip
-}
 ```
+**Please create the other 2 outputs (instance_id and network_interface.0.network_ip) with reference of above examples.**
 
 <p> Now we are good to apply the changes again </p>
 
