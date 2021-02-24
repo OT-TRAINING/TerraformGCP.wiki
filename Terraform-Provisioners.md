@@ -119,51 +119,59 @@ resource "google_compute_firewall" "default_firewall" {
 <p> And our entire main.tf should look like below: </p>
 
 ```bash
-# Provider
 provider "google" {
   credentials = file("creds.json")
   project     = "gcp-basic-305608"
   region      = "us-central1"
   zone        = "us-central1-c"
 }
-
-data "google_compute_network" "default" {
-  name = "default"
+resource "google_compute_firewall" "firewall-externalssh" {
+  name    = "{YOUR_TEAM_NAME}-firewall"
+  network = "default"
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "80"]
+  }
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = ["externalssh"]
 }
-
-#VM creation 
-resource "google_compute_instance" "vm_instance" {
-  name         = "opstree-instance"
+resource "google_compute_instance" "dev1" {
+  name         = "{YOUR_TEAM_NAME}-instance"
   machine_type = "f1-micro"
+  zone         = "us-central1-a"
+  tags         = ["externalssh"]
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-10"
     }
   }
   network_interface {
-    network = data.google_compute_network.default.name
+    network = "default"
     access_config {
+      # Ephemeral
     }
   }
   provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      host        = self.network_interface[0].access_config[0].nat_ip
+      user        = "{YOUR_USER_NAME}"
+      timeout     = "500s"
+      private_key = "${file("~/.ssh/id_rsa")}"
+    }
     inline = [
       "sudo apt-get update -y",
-      "sudo apt-get install -y",
+      "sudo apt-get install nginx -y"
     ]
   }
-
-#Firewall Creation
-resource "google_compute_firewall" "default_firewall" {
-  name    = "opstree-firewall"
-  network = data.google_compute_network.default.name
-  allow {
-    protocol = "icmp"
+  # Ensure firewall rule is provisioned before server, so that SSH doesn't fail.
+  depends_on = ["google_compute_firewall.firewall-externalssh"]
+  service_account {
+    scopes = ["compute-ro"]
   }
-  allow {
-    protocol = "tcp"
-    ports    = ["80", "8080", "1000-2000", "22"]
+  metadata = {
+    ssh-keys = "opstree:${file("~/.ssh/id_rsa.pub")}"
   }
-  source_tags = ["web"]
 }
 ```
 
@@ -171,9 +179,7 @@ resource "google_compute_firewall" "default_firewall" {
 
 <p> Just to confirm if our remote-exec worked fine we can simply hit public ip on internet and it should open Nginx Page. </p>
 
-#### Create a dummy HTML file with name <{{YOUR_TEAM_NAME}}>.html and update the existing resource by adding another provisioner to upload your HTML file at this location "/usr/local/nginx/html/<{YOUR_TEAM_NAME}>.html".
 
-<
 
 
 
