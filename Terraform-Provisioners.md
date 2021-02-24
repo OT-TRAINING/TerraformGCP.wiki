@@ -11,7 +11,7 @@
        sudo apt-get install nginx -y
  ```
 
-#### Create a dummy HTML file with name <{{YOUR_TEAM_NAME}}>.html and update the existing resource by adding another provisioner to upload your HTML file at this location "/usr/local/nginx/html/<{YOUR_TEAM_NAME}>.html".
+ - Create a dummy HTML file with name index.html and update the existing resource by adding another provisioner to upload your HTML file at this location "var/www/html/index.html".
 
 
 ## Let's Begin Now
@@ -177,10 +177,130 @@ resource "google_compute_instance" "dev1" {
 
 <p> Now we are good to run all terraform commands </p>
 
-<p> Just to confirm if our remote-exec worked fine we can simply hit public ip on internet and it should open Nginx Page. </p>
+<p> Just to confirm if our remote-exec worked fine we can simply hit public ip on internet and it should open Nginx Home Page. </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/test/images/lab6_1.png">
 
 
+#### Create a dummy HTML file with name index.html and update the existing resource by adding another provisioner to upload your HTML file at this location "var/www/html/index.html".
 
+<p> Lets create one "index.html" file where we can put anything we want </p>
+
+```bash
+<html>
+    <body>
+        Name of my team is OPSTREE
+    </body>
+</html>
+```
+
+<p> And now we can move this file to our remote host using File Provisioner </p>
+
+<p> We can add the file provisoner block in main.tf file </p>
+
+```bash
+  provisioner "file" {
+    source      = "./index.html"
+    destination = "~/index.html"
+    connection {
+      type        = "ssh"
+      host        = self.network_interface[0].access_config[0].nat_ip
+      user        = "opstree"
+      timeout     = "500s"
+      private_key = "${file("~/.ssh/id_rsa")}"
+    }
+  }
+```
+
+<p> Full code will look like below in main.tf file </p>
+
+```bash
+provider "google" {
+  credentials = file("creds.json")
+  project     = "gcp-basic-305608"
+  region      = "us-central1"
+  zone        = var.zone_name
+}
+
+resource "google_compute_firewall" "firewall-externalssh" {
+  name    = "firewall-externalssh1"
+  network = "default"
+  allow {
+    protocol = "tcp"
+    ports    = ["22", "80"]
+  }
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = ["externalssh"]
+}
+resource "google_compute_instance" "dev1" {
+  name         = "opstree-instance"
+  machine_type = "f1-micro"
+  zone         = "us-central1-a"
+  tags         = ["externalssh"]
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+  network_interface {
+    network = "default"
+    access_config {
+      # Ephemeral
+    }
+  }
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      host        = self.network_interface[0].access_config[0].nat_ip
+      user        = "opstree"
+      timeout     = "500s"
+      private_key = "${file("~/.ssh/id_rsa")}"
+    }
+    inline = [
+      "sudo apt-get update -y",
+      "sudo apt-get install nginx -y"
+    ]
+  }
+  provisioner "file" {
+    source      = "./index.html"
+    destination = "~/index.html"
+    connection {
+      type        = "ssh"
+      host        = self.network_interface[0].access_config[0].nat_ip
+      user        = "opstree"
+      timeout     = "500s"
+      private_key = "${file("~/.ssh/id_rsa")}"
+    }
+  }
+  provisioner "remote-exec" {
+    connection {
+      type        = "ssh"
+      host        = self.network_interface[0].access_config[0].nat_ip
+      user        = "opstree"
+      timeout     = "500s"
+      private_key = "${file("~/.ssh/id_rsa")}"
+    }
+    inline = [
+      "sudo mv ~/index.html /var/www/html/index.html",
+      "sudo systemctl restart nginx"
+    ]
+  }
+  # Ensure firewall rule is provisioned before server, so that SSH doesn't fail.
+  depends_on = ["google_compute_firewall.firewall-externalssh"]
+  service_account {
+    scopes = ["compute-ro"]
+  }
+  metadata = {
+    ssh-keys = "opstree:${file("~/.ssh/id_rsa.pub")}"
+  }
+}
+```
+
+**We are good to run all terraform commands now.**
+
+<p> After completing the activity and can review if our nginx home page is getting open that we sent to remote server </p>
+
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/test/images/lab6_2.png">
 
 
 
