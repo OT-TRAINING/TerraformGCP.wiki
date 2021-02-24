@@ -20,27 +20,27 @@ In this lab, we will try to use a remote backend to store our tfstate file and s
 
 <p> Enter the name of the bucket as suggested i.e. {YOUR_TEAM_NAME}-tfstate and click on "continue" button. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_3.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_2.png">
 
 <p> Under this section you can choose Location of your choice and click on "continue" button. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_4.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_3.png">
 
 <p> Choose storage as default and click on "continue" button. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_5.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_4.png">
 
 <p> Access control should be "Fine-gained" and click on "continue" button. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_6.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_5.png">
 
 <p> In advance section, leave everything as default and click on "Create" button. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_7.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_6.png">
 
 <p> Your bucket should get created now and we can leave it for some time. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_8.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_7.png">
 
 
 #### Create a resource for VM Creation and Plan, apply it by using Terraform. Make sure you use default VPC for the VM Creation.
@@ -85,11 +85,11 @@ resource "google_compute_instance" "vm_instance" {
 
 <p> After running `terraform plan` command you will notice in logs that default VPC ID will also be present there as well </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_9.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_8.png">
 
 <p> After successfully adding the command you can visit GCP portal and confirm if correct VPC has been attached with our instance. </p>
 
-<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_10.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_9.png">
  
 <p> As this time we are able to successfully create the infra but what if 2 people are using the same infra and working on the same. </p>
 
@@ -116,6 +116,8 @@ terraform {
 <p> Now again run all the terraform commands and build the VM again. </p>
 
 <p> But this time your tfstate file will be present on common location, yes i.e. in the bucket which you mentioned in main.tf. </p>
+
+img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/images/lab5_10.png">
 
 **Now we can move to our next task**
 
