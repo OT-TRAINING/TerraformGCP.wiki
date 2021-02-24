@@ -117,7 +117,7 @@ terraform {
 
 <p> But this time your tfstate file will be present on common location, yes i.e. in the bucket which you mentioned in main.tf. </p>
 
-img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/test/images/lab5_10.png">
+<img src="https://github.com/OT-TRAINING/TerraformGCP/blob/images/test/images/lab5_10.png">
 
 **Now we can move to our next task**
 
